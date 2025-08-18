@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useContext } from 'react';
-import { CartContext } from '../context/CartContext';
-import { useRouter } from 'next/navigation';
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
+import { useRouter } from "next/navigation";
 
 export default function ProductCard({ product }) {
   const { addToCart } = useContext(CartContext);
@@ -31,7 +31,7 @@ export default function ProductCard({ product }) {
           {/* Add to Cart */}
           <button
             className="flex-1 bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition"
-            onClick={() => addToCart(product, 'Default', 'One Size')}
+            onClick={() => addToCart(product, "Default", "One Size")}
           >
             Add to Cart
           </button>
