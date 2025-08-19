@@ -7,7 +7,6 @@ import { useRouter } from "next/navigation";
 export default function ProductCard({ product }) {
   const { addToCart } = useContext(CartContext);
   const router = useRouter();
-
   return (
     <div className="bg-white shadow-md rounded-lg overflow-hidden hover:shadow-lg transition">
       <img

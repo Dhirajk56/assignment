@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
 // components/Header.js
-import React, { useContext } from 'react';
-import { CartContext } from '../context/CartContext'; // Import CartContext
+import React, { useContext } from "react";
+import { CartContext } from "../context/CartContext"; // Import CartContext
 
 const Header = () => {
   const { cartItems } = useContext(CartContext); // Get cartItems from context
@@ -10,7 +10,7 @@ const Header = () => {
   // Calculate total items in cart
   const totalItemsInCart = cartItems.reduce(
     (sum, item) => sum + item.quantity,
-    0,
+    0
   );
 
   return (

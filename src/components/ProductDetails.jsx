@@ -1,5 +1,5 @@
 // components/ProductDetails.js
-import React from "react";
+import React, { useEffect } from "react";
 
 const ProductDetails = ({
   product,
@@ -9,18 +9,20 @@ const ProductDetails = ({
   onSizeSelect,
   onAddToCart,
   availableSizesForColor,
+  recentadded,
 }) => {
   // BUG 3: Missing prop validation (removed null check)
 
   const selectedVariant = product.variants.find(
     (v) => v.color === selectedColor
   );
+  availableSizesForColor = selectedVariant ? selectedVariant.sizes : [];
 
   return (
     <div className="flex flex-col md:flex-row gap-8">
       {/* Product Image */}
       <div className="md:w-1/2 flex justify-center items-center bg-gray-100 rounded-lg overflow-hidden shadow-md">
-        {/* BUG 4: Non-optimized image with missing alt text */}
+        {/* BUG 4: Non-optimized image with missing alt text ✅*/}
         <img
           src={product.imageUrl}
           alt={product.name}
@@ -37,7 +39,9 @@ const ProductDetails = ({
           {product.description}
         </p>
         {/* BUG 8: Missing decimal places in price */}
-        <p className="text-5xl font-bold text-blue-600">${product.price}</p>
+        <p className="text-5xl font-bold text-blue-600">
+          {product.price.toFixed(2)}
+        </p>
 
         {/* Color Selector */}
         <div>
@@ -70,12 +74,12 @@ const ProductDetails = ({
             {availableSizesForColor.map((size) => (
               <button
                 key={size}
-                // BUG 7: Missing focus styles
-                className={`px-5 py-2 rounded-lg border-2 font-medium transition-all duration-200 ${
+                // BUG 7: Missing focus styles ✅
+                className={`px-5 py-2  rounded-lg border-2 font-medium transition-all duration-200 ${
                   selectedSize === size
                     ? "bg-blue-600 text-white border-blue-600"
                     : "bg-white text-gray-700 border-gray-300 hover:border-blue-400"
-                } focus:outline-none`}
+                } focus:outline-none focus:ring-2 focus:ring-black`}
                 onClick={() => onSizeSelect(size)}
               >
                 {size}
@@ -86,9 +90,9 @@ const ProductDetails = ({
 
         {/* Add to Cart Button */}
         <button
-          onClick={onAddToCart}
-          // BUG 7: Missing focus styles
-          className="w-full py-4 bg-blue-600 text-white text-xl font-bold rounded-lg shadow-lg hover:bg-blue-700 transition-all duration-300 transform hover:scale-105 focus:outline-none"
+          onClick={() => onAddToCart(product, selectedColor, selectedSize)}
+          // BUG 7: Missing focus styles ✅
+          className="w-full py-4 bg-blue-600 text-white text-xl font-bold rounded-lg shadow-lg hover:bg-blue-700 transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-black"
         >
           Add to Cart
         </button>
